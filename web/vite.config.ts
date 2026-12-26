@@ -18,6 +18,15 @@ export default defineConfig({
   server: { port: 5173 },
   test: {
     environment: 'jsdom',
+    // Pure library tests do not need a browser per file. Vitest uses the first
+    // matching glob. Keep storage, DOM and browser feature tests in jsdom.
+    // New browser-dependent library tests can opt in with @vitest-environment jsdom.
+    environmentMatchGlobs: [
+      ['src/lib/{pomodoro,telegram,theme}/**/*.test.ts', 'jsdom'],
+      ['src/lib/calendar/{eventColor,monthVariant,palette}.test.ts', 'jsdom'],
+      ['src/lib/calendars/visibility.test.ts', 'jsdom'],
+      ['src/lib/**/*.test.ts', 'node'],
+    ],
     globals: true,
     include: ['src/**/*.test.{ts,tsx}'],
   },
